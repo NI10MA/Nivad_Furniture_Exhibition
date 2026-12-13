@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>Sofora | سوفورا</title>
+<meta name="description" content="سوفورا؛ نمایشگاه مبل مدرن با لیست استعلام قیمت برای همکاران و خریداران. Modern sofa showroom with a quote list.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sofora | سوفورا">
+<meta property="og:title" content="Sofora | سوفورا">
+<meta property="og:description" content="سوفورا؛ نمایشگاه مبل مدرن با لیست استعلام قیمت. Modern sofa showroom with a quote list.">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f1f1e'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='%23dadad7' font-family='sans-serif'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/loader.js" defer></script>
+</head>
+<body class="is-loading fa">
+
+<noscript><p style="position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:24px;text-align:center;background:#0d0d0d;color:#f4f4f1;font:16px/1.9 system-ui,sans-serif">برای نمایش سایت سوفورا باید جاوااسکریپت فعال باشد.<br>Please enable JavaScript to view the Sofora site.</p></noscript>
+
+<a class="skip-link" href="#main" data-i18n="a11y.skip"></a>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <span class="loader-logo">Sofora</span>
+    <span class="loader-bar"><i></i></span>
+  </div>
+</div>
+
+<div class="backdrop"></div>
+
+<div class="sheet">
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#top" aria-label="Sofora">Sofora</a>
+    <nav class="nav-links" aria-label="Main">
+      <ul>
+        <li><a href="#collection" data-i18n="nav.collection"></a></li>
+        <li><a href="#showroom" data-i18n="nav.showroom"></a></li>
+        <li><a href="#about" data-i18n="nav.about"></a></li>
+        <li><a href="#contact" data-i18n="nav.contact"></a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-list" id="openDrawer" type="button" aria-label="Quote list" aria-haspopup="dialog" aria-controls="drawer" data-i18n-aria="d.title">
+        <span data-icon="heart"></span><b id="listCount">0</b>
+      </button>
+      <button class="lang" id="langSwitch" type="button" aria-label="Language / زبان" data-i18n-aria="a11y.lang">
+        <span class="lang-knob"></span>
+        <span class="lang-l" data-l="fa">FA</span>
+        <span class="lang-l" data-l="en">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="heroName">
+    <div class="hero-stage" id="heroStage">
+
+      <div class="hero-card" id="heroCard">
+        <div class="gl" id="heroGL"></div>
+        <div class="hero-shade"></div>
+
+        <p class="hero-desc" id="heroDesc" dir="auto"></p>
+
+        <div class="hero-index" id="heroIndex">
+          <span class="hi-dot"></span>
+          <span class="hi-line"></span>
+          <div class="hi-text">
+            <b><span id="hiNum">01</span> / <span id="hiTotal">05</span></b>
+            <span id="hiCat" dir="auto"></span>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="pill-line big"><span id="heroName" dir="auto"></span></span>
+          <span class="pill-line"><span id="heroSub" dir="auto"></span></span>
+        </h1>
+
+        <div class="hero-progress"><i id="heroProg"></i></div>
+      </div>
+
+      <div class="notch n-tl" id="nTL">
+        <span class="ring" data-icon="grid"></span>
+        <span class="pill-sm" id="heroCount" dir="auto"></span>
+      </div>
+
+      <div class="notch n-tab" id="nTab"><span id="heroCat" dir="auto"></span></div>
+
+      <nav class="notch n-tr" id="nTR" aria-label="Shortcuts">
+        <a class="chip-d" href="#collection" data-i18n="hero.c1"></a>
+        <a class="chip-d" href="#showroom" data-i18n="hero.c2"></a>
+        <button class="chip-d" type="button" id="heroQuote" data-i18n="hero.c3"></button>
+      </nav>
+
+      <button class="notch n-br" id="nBR" type="button" aria-label="Next" data-i18n-aria="hero.next">
+        <span class="thumb" id="nextThumb"></span>
+        <span class="ring" data-icon="expand"></span>
+        <span class="pill-sm" data-i18n="hero.next"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section class="section collection" id="collection" aria-labelledby="collectionTitle">
+    <header class="sec-head">
+      <h2 class="sec-title" id="collectionTitle">
+        <span class="h-pill" data-reveal="0" data-i18n="sec.t1" dir="auto"></span>
+        <span class="h-pill" data-reveal="0.1" data-i18n="sec.t2" dir="auto"></span>
+      </h2>
+      <p class="sec-desc" data-reveal="0.2" data-i18n="sec.d" dir="auto"></p>
+      <a class="sq-btn" href="#grid" aria-label="Go to models" data-i18n-aria="a11y.models" data-icon="down"></a>
+    </header>
+
+    <div class="toolbar" data-reveal>
+      <div class="chips" id="chips" role="group" aria-label="Category">
+        <button class="chip on" type="button" aria-pressed="true" data-f="all" data-i18n="sec.all"></button>
+        <button class="chip" type="button" aria-pressed="false" data-f="sectional" data-i18n="cat.sectional"></button>
+        <button class="chip" type="button" aria-pressed="false" data-f="sofa" data-i18n="cat.sofa"></button>
+        <button class="chip" type="button" aria-pressed="false" data-f="loveseat" data-i18n="cat.loveseat"></button>
+      </div>
+      <div class="tools" role="search">
+        <input type="search" id="q" name="q" data-i18n-ph="sec.search" data-i18n-aria="sec.search" autocomplete="off" enterkeyhint="search" dir="auto">
+        <select id="sort" aria-label="Sort">
+          <option value="default" data-i18n="sort.default"></option>
+          <option value="low" data-i18n="sort.low"></option>
+          <option value="high" data-i18n="sort.high"></option>
+        </select>
+      </div>
+    </div>
+
+    <ul class="grid" id="grid"></ul>
+    <div class="more-wrap"><button class="btn" id="more" type="button"></button></div>
+  </section>
+
+  <!-- ============ BENTO ============ -->
+  <section class="bento" id="featured" aria-labelledby="featuredTitle">
+    <h2 class="sr-only" id="featuredTitle" data-i18n="bento.badge"></h2>
+
+    <article class="bcard bcard-big" data-reveal>
+      <div class="shaped par" data-notch="88" data-r="28" id="bigShape">
+        <img id="bigImg" alt="" loading="lazy" decoding="async">
+        <span class="ptag lg" data-i18n="bento.badge" dir="auto"></span>
+        <div class="spec-lines" id="bigSpecs"></div>
+      </div>
+      <button class="circle-btn lg" type="button" data-open="lounge" aria-label="Open" data-i18n-aria="a11y.open" data-icon="arrow"></button>
+    </article>
+
+    <div class="bento-side">
+      <div class="gray-card" data-reveal>
+        <span class="label-pill" data-i18n="bento.gl" dir="auto"></span>
+        <ul class="gray-lines">
+          <li data-i18n="bento.g1" dir="auto"></li>
+          <li data-i18n="bento.g2" dir="auto"></li>
+        </ul>
+      </div>
+      <article class="bcard bcard-small" data-reveal>
+        <div class="shaped par" data-notch="66" data-r="24">
+          <img id="smallImg" alt="" loading="lazy" decoding="async">
+          <span class="mini-pill" id="smallName" dir="auto"></span>
+        </div>
+        <button class="circle-btn" type="button" data-open="dune" aria-label="Open" data-i18n-aria="a11y.open" data-icon="arrow"></button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ VOICES ============ -->
+  <section class="voices" id="about" aria-labelledby="voicesTitle">
+    <h2 class="sr-only" id="voicesTitle" data-i18n="voices.label"></h2>
+
+    <div class="v-img par" data-reveal>
+      <img src="images/misty.jpg" alt="" loading="lazy" decoding="async" width="736" height="1308">
+      <span class="ptag lg" data-i18n="voices.label" dir="auto"></span>
+    </div>
+    <figure class="v-card" data-reveal>
+      <div class="v-top">
+        <div class="avatar" id="vAvatar"></div>
+        <div class="v-dots" id="vDots"></div>
+      </div>
+      <blockquote id="vQuote" dir="auto"></blockquote>
+      <figcaption class="v-by">
+        <b id="vName" dir="auto"></b>
+        <span id="vRole" dir="auto"></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ BAND ============ -->
+  <div class="band" aria-hidden="true"><div class="band-track" id="bandTrack"></div></div>
+
+  <!-- ============ SHOWROOM BANNER ============ -->
+  <section class="showroom" id="showroom" aria-labelledby="showroomTitle">
+    <h2 class="sr-only" id="showroomTitle" data-i18n="nav.showroom"></h2>
+    <div class="banner">
+      <div class="banner-stage">
+        <div class="gl" id="bannerGL"></div>
+        <div class="banner-shade"></div>
+
+        <div class="autoplay">
+          <button class="switch on" id="autoSwitch" type="button" role="switch" aria-checked="true" aria-label="Autoplay" data-i18n-aria="show.auto"><i></i></button>
+          <span data-i18n="show.auto" dir="auto"></span>
+        </div>
+
+        <div class="banner-desc">
+          <h3 id="bName" dir="auto"></h3>
+          <p id="bDesc" dir="auto"></p>
+        </div>
+      </div>
+
+      <div class="strip">
+        <div class="strip-prog"><i id="bProg"></i></div>
+        <div class="strip-info">
+          <b id="bCount">01 / 10</b>
+          <span id="bCat" dir="auto"></span>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="strip-nav">
+          <button class="round" id="bPrev" type="button" aria-label="Previous" data-i18n-aria="a11y.prev" data-icon="prev"></button>
+          <button class="round" id="bNext" type="button" aria-label="Next" data-i18n-aria="a11y.next" data-icon="next"></button>
+          <button class="btn sand" id="bDetails" type="button" data-i18n="show.details"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="f-left">
+      <a class="f-brand nivad" href="https://www.nivadcorp.ir/" target="_blank" rel="noopener noreferrer" aria-label="Nivad Corp" data-i18n-aria="foot.nivad"><span lang="en" dir="ltr">Nivad Corp</span></a>
+      <p class="f-tag" data-i18n="foot.tag" dir="auto"></p>
+      <span class="f-label" data-i18n="foot.talk" dir="auto"></span>
+      <div class="f-cta">
+        <a class="f-phone" id="fPhone" href="tel:+989120000000" dir="ltr">+98 912 000 0000</a>
+        <button class="f-btn" id="footerQuote" type="button" aria-label="Quote" aria-haspopup="dialog" aria-controls="drawer" data-i18n-aria="hero.c3" data-icon="arrow"></button>
+      </div>
+    </div>
+
+    <div class="f-cols">
+      <nav aria-labelledby="fCol1">
+        <h2 id="fCol1" data-i18n="foot.h1" dir="auto"></h2>
+        <ul>
+          <li><a href="#collection" data-cat="sectional" data-i18n="cat.sectional"></a></li>
+          <li><a href="#collection" data-cat="sofa" data-i18n="cat.sofa"></a></li>
+          <li><a href="#collection" data-cat="loveseat" data-i18n="cat.loveseat"></a></li>
+          <li><a href="#featured" data-i18n="foot.l4"></a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fCol2">
+        <h2 id="fCol2" data-i18n="foot.h2" dir="auto"></h2>
+        <ul>
+          <li><a href="#about" data-i18n="nav.about"></a></li>
+          <li><a href="#showroom" data-i18n="nav.showroom"></a></li>
+          <li><a href="#contact" data-i18n="foot.l5"></a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="fCol3">
+        <h2 id="fCol3" data-i18n="foot.h3" dir="auto"></h2>
+        <ul>
+          <li><a href="#contact" data-i18n="foot.l6"></a></li>
+          <li><a href="#contact" data-i18n="foot.l7"></a></li>
+          <li><a href="#contact" data-i18n="foot.l8"></a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="f-bottom">
+      <span class="f-rights" dir="auto"><span data-i18n="foot.c1"></span> <a class="nivad sm" href="https://www.nivadcorp.ir/" target="_blank" rel="noopener noreferrer" aria-label="Nivad Corp" data-i18n-aria="foot.nivad"><span lang="en" dir="ltr">Nivad Corp</span></a> <span data-i18n="foot.c2"></span></span>
+      <a href="#top" data-i18n="foot.top"></a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div class="modal" id="modal" aria-hidden="true" inert>
+  <div class="modal-bg" data-close="modal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <button class="x-btn" type="button" data-close="modal" aria-label="Close" data-i18n-aria="a11y.close" data-icon="close"></button>
+    <div class="m-img"><img id="mImg" alt="" decoding="async"></div>
+    <div class="m-body">
+      <span class="ptag dark" id="mCat" dir="auto"></span>
+      <h2 id="mName" dir="auto"></h2>
+      <p class="m-price" id="mPrice" dir="auto"></p>
+      <p class="m-desc" id="mDesc" dir="auto"></p>
+      <dl class="specs" id="mSpecs"></dl>
+      <div class="m-actions">
+        <button class="btn" id="mAdd" type="button"></button>
+        <a class="btn ghost" id="mAsk" href="https://wa.me/989120000000" target="_blank" rel="noopener noreferrer" data-i18n="m.ask"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUOTE DRAWER ============ -->
+<div class="drawer-bg" id="drawerBg" data-close="drawer"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog" aria-modal="true" inert>
+  <header class="d-head">
+    <h2 id="drawerTitle" data-i18n="d.title" dir="auto"></h2>
+    <button class="x-btn static" type="button" data-close="drawer" aria-label="Close" data-i18n-aria="a11y.close" data-icon="close"></button>
+  </header>
+  <ul class="d-list" id="dList"></ul>
+  <form class="d-foot" id="dForm" novalidate>
+    <div class="d-total"><span data-i18n="d.total" dir="auto"></span><b id="dTotal" dir="auto"></b></div>
+    <input type="text" id="dName" name="name" maxlength="80" dir="auto" enterkeyhint="next" data-i18n-ph="d.name" data-i18n-aria="d.name" autocomplete="name">
+    <input type="tel" id="dPhone" name="phone" inputmode="tel" maxlength="20" dir="auto" enterkeyhint="next" data-i18n-ph="d.phone" data-i18n-aria="d.phone" autocomplete="tel">
+    <textarea id="dNote" name="note" rows="2" maxlength="500" dir="auto" data-i18n-ph="d.note" data-i18n-aria="d.note"></textarea>
+    <div class="d-actions">
+      <button class="btn" id="dSend" type="submit" data-i18n="d.send"></button>
+      <button class="btn ghost" id="dCopy" type="button" data-i18n="d.copy"></button>
+    </div>
+  </form>
+</aside>
+
+</body>
+</html>
