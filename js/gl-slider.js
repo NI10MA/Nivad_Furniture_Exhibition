@@ -125,37 +125,50 @@ class GLSlider {
 
   async init() {
     try {
-      if (!window.THREE) throw new Error('three.js not loaded');
+      if (!window.THREE) throw new Error("three.js not loaded");
       this.tex = await Promise.all(this.slides.map((s) => this.load(s.img)));
       this.setupGL();
       this.renderer.render(this.scene, this.camera); // forces the first texture upload
     } catch (err) {
-      console.warn('[GLSlider] using 2D fallback:', err.message || err);
+      console.warn("[GLSlider] using 2D fallback:", err.message || err);
       this.setupFallback();
     }
   }
 
   load(src) {
     return new Promise((resolve, reject) => {
-      new THREE.TextureLoader().load(src, (t) => {
-        t.minFilter = THREE.LinearFilter;
-        t.magFilter = THREE.LinearFilter;
-        t.generateMipmaps = false;
-        t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
-        resolve(t);
-      }, undefined, () => reject(new Error('image failed: ' + src)));
+      new THREE.TextureLoader().load(
+        src,
+        (t) => {
+          t.minFilter = THREE.LinearFilter;
+          t.magFilter = THREE.LinearFilter;
+          t.generateMipmaps = false;
+          t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+          resolve(t);
+        },
+        undefined,
+        () => reject(new Error("image failed: " + src)),
+      );
     });
   }
 
-  vec(i) { return new THREE.Vector2(...(this.slides[i].focus || [0.5, 0.5])); }
-  size(t) { return new THREE.Vector2(t.image.width, t.image.height); }
+  vec(i) {
+    return new THREE.Vector2(...(this.slides[i].focus || [0.5, 0.5]));
+  }
+  size(t) {
+    return new THREE.Vector2(t.image.width, t.image.height);
+  }
 
   setupGL() {
     const w = this.el.clientWidth || 1;
     const h = this.el.clientHeight || 1;
     const T = this.tex;
 
-    this.renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({
+      antialias: false,
+      alpha: false,
+      powerPreference: "high-performance",
+    });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(w, h);
     this.el.appendChild(this.renderer.domElement);
@@ -165,9 +178,12 @@ class GLSlider {
 
     this.mat = new THREE.ShaderMaterial({
       uniforms: {
-        t1: { value: T[0] }, t2: { value: T[0] },
-        s1: { value: this.size(T[0]) }, s2: { value: this.size(T[0]) },
-        f1: { value: this.vec(0) }, f2: { value: this.vec(0) },
+        t1: { value: T[0] },
+        t2: { value: T[0] },
+        s1: { value: this.size(T[0]) },
+        s2: { value: this.size(T[0]) },
+        f1: { value: this.vec(0) },
+        f2: { value: this.vec(0) },
         res: { value: new THREE.Vector2(w, h) },
         mouse: { value: new THREE.Vector2(0, 0) },
         progress: { value: 0 },
@@ -183,15 +199,23 @@ class GLSlider {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(this.el);
 
-    this.io = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; }, { threshold: 0.01 });
+    this.io = new IntersectionObserver(
+      ([e]) => {
+        this.visible = e.isIntersecting;
+      },
+      { threshold: 0.01 },
+    );
     this.io.observe(this.el);
 
-    this.el.addEventListener('pointermove', (e) => {
+    this.el.addEventListener("pointermove", (e) => {
       const r = this.el.getBoundingClientRect();
       this.mouse.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
       this.mouse.ty = -((e.clientY - r.top) / r.height - 0.5) * 2;
     });
-    this.el.addEventListener('pointerleave', () => { this.mouse.tx = 0; this.mouse.ty = 0; });
+    this.el.addEventListener("pointerleave", () => {
+      this.mouse.tx = 0;
+      this.mouse.ty = 0;
+    });
 
     this._tick = (time, delta) => this.render(delta);
     gsap.ticker.add(this._tick);
@@ -226,10 +250,10 @@ class GLSlider {
     }
     this.fallback = true;
     this.imgs = this.slides.map((s, i) => {
-      const img = document.createElement('img');
-      img.className = 'gl-img';
+      const img = document.createElement("img");
+      img.className = "gl-img";
       img.src = s.img;
-      img.alt = '';
+      img.alt = "";
       const f = s.focus || [0.5, 0.5];
       img.style.objectPosition = `${f[0] * 100}% ${f[1] * 100}%`;
       img.style.opacity = i === 0 ? 1 : 0;
@@ -255,8 +279,15 @@ class GLSlider {
       gsap.set(b, { opacity: 0, scale: 1.1, zIndex: 2 });
       gsap.set(a, { zIndex: 1 });
       gsap.to(b, {
-        opacity: 1, scale: 1, duration: this.o.duration, ease: 'power2.inOut',
-        onComplete: () => { gsap.set(a, { opacity: 0 }); gsap.set(b, { zIndex: 1 }); this.busy = false; },
+        opacity: 1,
+        scale: 1,
+        duration: this.o.duration,
+        ease: "power2.inOut",
+        onComplete: () => {
+          gsap.set(a, { opacity: 0 });
+          gsap.set(b, { zIndex: 1 });
+          this.busy = false;
+        },
       });
       return true;
     }
@@ -270,7 +301,7 @@ class GLSlider {
     gsap.to(u.progress, {
       value: 1,
       duration: this.o.duration,
-      ease: 'power2.inOut',
+      ease: "power2.inOut",
       onComplete: () => {
         u.t1.value = this.tex[i];
         u.s1.value.copy(this.size(this.tex[i]));
@@ -282,8 +313,12 @@ class GLSlider {
     return true;
   }
 
-  next() { return this.goTo(this.index + 1); }
-  prev() { return this.goTo(this.index - 1); }
+  next() {
+    return this.goTo(this.index + 1);
+  }
+  prev() {
+    return this.goTo(this.index - 1);
+  }
 }
 
 window.GLSlider = GLSlider;
